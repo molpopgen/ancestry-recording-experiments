@@ -102,14 +102,14 @@ impl EvolvableTableCollection {
 
             // remap the alive nodes
             for alive in self.alive_nodes.iter_mut() {
-                *alive = idmap[usize::from(*alive)];
+                *alive = idmap[alive.as_usize()];
                 assert!(!alive.is_null());
             }
 
             let num_samples = self
                 .tables
-                .nodes_iter()
-                .filter(|n| n.flags.contains(tskit::NodeFlags::IS_SAMPLE))
+                .node_iter()
+                .filter(|n| n.flags().contains(tskit::NodeFlags::IS_SAMPLE))
                 .count();
             assert_eq!(num_samples as i32, self.popsize);
             Ok(())
@@ -133,7 +133,7 @@ impl TryFrom<EvolvableTableCollection> for tskit::TreeSequence {
     }
 }
 
-impl From<EvolvableTableCollection> for tskit::TableCollection {
+impl std::convert::From<EvolvableTableCollection> for tskit::TableCollection {
     fn from(v: EvolvableTableCollection) -> Self {
         v.tables
     }
@@ -235,7 +235,7 @@ impl EvolveAncestry for EvolvableTableCollection {
             None => self.simplify_details(current_time_point, true),
         };
         for i in self.alive_nodes.iter() {
-            self.tables.nodes().flags_array_mut()[usize::from(*i)] = tskit::NodeFlags::IS_SAMPLE;
+            self.tables.nodes_mut().flags_slice_mut()[i.as_usize()] = tskit::NodeFlags::IS_SAMPLE;
         }
         rv
     }
