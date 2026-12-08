@@ -65,9 +65,9 @@ fn test_simulation_round_trip_overlapping_gens() {
             {
                 let mut tcopy = tables.deepcopy().unwrap();
                 let mut tsamples = vec![];
-                for node in tcopy.nodes_iter() {
-                    if node.flags.is_sample() {
-                        tsamples.push(node.id);
+                for node in tcopy.node_iter() {
+                    if node.flags().is_sample() {
+                        tsamples.push(node.id());
                     }
                 }
                 //tcopy
@@ -75,9 +75,9 @@ fn test_simulation_round_trip_overlapping_gens() {
                 //    .unwrap();
                 let mut pcopy = pop_tables.deepcopy().unwrap();
                 let mut samples = vec![];
-                for node in pcopy.nodes_iter() {
-                    if node.flags.is_sample() {
-                        samples.push(node.id);
+                for node in pcopy.node_iter() {
+                    if node.flags().is_sample() {
+                        samples.push(node.id());
                     }
                 }
                 pcopy
@@ -104,7 +104,6 @@ fn test_simulation_round_trip_overlapping_gens() {
                     .tree_sequence(tskit::TreeSequenceFlags::BUILD_INDEXES)
                     .unwrap();
                 assert_eq!(ts.num_trees(), pts.num_trees());
-
             }
 
             //{
